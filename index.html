@@ -1162,6 +1162,8 @@
       ].filter(Boolean).map(([l,v]) => `<div class="detail-row"><span class="detail-label">${l}</span><span class="detail-value">${v || '―'}</span></div>`).join('');
       document.getElementById('lineBtn').href = LINE_URL;
       document.getElementById('lineBtn').onclick = () => {
+        // Meta広告の成果（LINEタップ）として送る。GA4の line_inquiry_click とは別に、Metaにだけ届く
+        if (typeof fbq === 'function') fbq('track', 'Lead');
         const cp = allProps.find(p => p.id === currentPropId);
         if (cp) trackEvent('line_inquiry_click', {
           property_id: cp.id,
